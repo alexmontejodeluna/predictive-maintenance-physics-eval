@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmaint"
+version = "0.1.0"
+description = "Physics-informed cross-sensor ML vs single-sensor SCADA and additive ML for industrial predictive maintenance on UCI AI4I 2020 (pure NumPy, CPU-only)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alejandro Montejo de Luna" }]
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+pmaint = "pmaint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
